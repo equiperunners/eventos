@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Equipe Runners | Corridas e inscrições</title>
 <meta name="description" content="Equipe Runners: calendário de corridas, flyers dos próximos eventos e inscrição online.">
-<link rel="icon" href="assets/logo.jpeg">
+<link rel="icon" href="logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -95,7 +95,7 @@ footer a{color:var(--giz);margin-right:18px}
 </head>
 <body>
 <header><nav class="wrap" aria-label="Principal">
-  <a class="brand" href="#topo"><img src="assets/logo.jpeg" alt="">Equipe Runners</a>
+  <a class="brand" href="#topo"><img src="logo.jpeg" alt="">Equipe Runners</a>
   <ul><li><a href="#eventos">Eventos</a></li><li><a href="#sobre">A equipe</a></li><li><a href="#galeria">Galeria</a></li><li><a class="btn" href="#inscricao" style="padding:6px 18px;font-size:1rem">Inscreva-se</a></li></ul>
 </nav></header>
 
@@ -107,7 +107,7 @@ footer a{color:var(--giz);margin-right:18px}
       <p>Treinos, provas e pódios. Veja os próximos eventos da Equipe Runners e garanta sua vaga na largada.</p>
       <div class="cta"><a class="btn" href="#eventos">Ver eventos</a><a class="btn ghost" href="#inscricao">Fazer inscrição</a></div>
     </div>
-    <figure><img src="assets/foto-2.jpeg" alt="Atletas da Equipe Runners com troféus e medalhas após a prova"></figure>
+    <figure><img src="foto-2.jpeg" alt="Atletas da Equipe Runners com troféus e medalhas após a prova"></figure>
   </div>
 </section>
 <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
@@ -144,22 +144,22 @@ footer a{color:var(--giz);margin-right:18px}
     <p class="lead" style="margin-bottom:0">A Equipe Runners reúne corredores de todos os ritmos, do primeiro 5 km ao pódio. Treinamos juntos, viajamos para as provas e comemoramos cada chegada.</p>
     <div class="nums"><div><b id="n-ev">0</b><small>eventos no calendário</small></div><div><b>+50</b><small>atletas (editar)</small></div><div><b>1</b><small>time só</small></div></div>
   </div>
-  <img src="assets/foto-5.jpeg" alt="Corredores da equipe comemorando no pódio" loading="lazy">
+  <img src="foto-5.jpeg" alt="Corredores da equipe comemorando no pódio" loading="lazy">
 </div></section>
 
 <section id="galeria" style="padding-top:0"><div class="wrap">
   <h2>Na pista</h2>
   <div class="gal">
-    <img src="assets/foto-1.jpeg" alt="Atleta da equipe correndo" loading="lazy">
-    <img src="assets/foto-3.jpeg" alt="Atleta no pódio com troféu" loading="lazy">
-    <img src="assets/foto-2.jpeg" alt="Quatro atletas com troféus e medalhas" loading="lazy">
-    <img src="assets/foto-5.jpeg" alt="Grupo comemorando após a prova" loading="lazy">
+    <img src="foto-1.jpeg" alt="Atleta da equipe correndo" loading="lazy">
+    <img src="foto-3.jpeg" alt="Atleta no pódio com troféu" loading="lazy">
+    <img src="foto-2.jpeg" alt="Quatro atletas com troféus e medalhas" loading="lazy">
+    <img src="foto-5.jpeg" alt="Grupo comemorando após a prova" loading="lazy">
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <div style="display:flex;gap:16px;align-items:center"><img src="assets/logo.jpeg" alt="Logo Equipe Runners"><span>Equipe Runners<br>Corra, evolua, repita.</span></div>
+  <div style="display:flex;gap:16px;align-items:center"><img src="logo.jpeg" alt="Logo Equipe Runners"><span>Equipe Runners<br>Corra, evolua, repita.</span></div>
   <div><a href="https://instagram.com/" rel="noopener">Instagram</a><a href="https://wa.me/5500000000000" rel="noopener">WhatsApp</a></div>
 </div></footer>
 
@@ -168,7 +168,7 @@ footer a{color:var(--giz);margin-right:18px}
 // Depois de criar o Google Apps Script, cole a URL do "app da web" aqui:
 const SHEETS_URL = "";
 
-// Para adicionar um evento: copie um bloco, mude os dados e, em "flyer", coloque o caminho da imagem (ex: "assets/flyers/corrida-natal.jpg").
+// Para adicionar um evento: copie um bloco, mude os dados e, em "flyer", coloque o caminho da imagem (ex: "flyers/corrida-natal.jpg").
 // status: "aberto" | "breve" | "encerrado"
 const EVENTOS = [
   {id:"ev1", nome:"Corrida de Natal", data:"2026-12-20", local:"Orla da cidade", distancias:["5 km","10 km"], valor:"R$ 80", status:"aberto", flyer:""},
