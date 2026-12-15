@@ -4,38 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Equipe Runners | Corridas e inscrições</title>
-<meta name="description" content="Equipe Runners: calendário de corridas, flyers dos próximos eventos e inscrição online.">
+<meta name="description" content="Equipe Runners: calendário de corridas, página de cada evento, inscrição online e comprovante.">
 <link rel="icon" href="logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--asfalto:#101010;--grafite:#1b1a19;--laranja:#ff7a00;--brasa:#ffb000;--giz:#f4f2ee;--cinza:#a9a49c}
+:root{--asfalto:#101010;--grafite:#1b1a19;--laranja:#ff7a00;--brasa:#ffb000;--giz:#f4f2ee;--cinza:#a9a49c;--linha:#2c2a28}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{background:var(--asfalto);color:var(--giz);font:400 1rem/1.6 Barlow,system-ui,sans-serif}
 img{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--brasa);outline-offset:3px}
-h1,h2,h3,.display{font-family:'Barlow Condensed',Impact,sans-serif;font-style:italic;font-weight:900;line-height:.95;letter-spacing:.01em}
+h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;font-style:italic;font-weight:900;line-height:.95;letter-spacing:.01em}
 .wrap{width:min(1120px,92%);margin-inline:auto}
 section{padding:84px 0}
 h2{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:12px}
 .lead{color:var(--cinza);max-width:60ch;margin-bottom:40px}
 .btn{display:inline-block;background:var(--laranja);color:#111;font:800 1.1rem 'Barlow Condensed',sans-serif;font-style:italic;padding:13px 28px;border:0;border-radius:4px;transform:skewX(-8deg);cursor:pointer;text-decoration:none;transition:background .2s}
 .btn:hover{background:var(--brasa)}
+.btn:disabled{opacity:.6;cursor:wait}
 .btn.ghost{background:transparent;color:var(--giz);box-shadow:inset 0 0 0 2px var(--giz)}
 .btn.ghost:hover{background:var(--giz);color:#111}
-/* nav */
+.btn.sm{padding:8px 16px;font-size:1rem}
 header{position:sticky;top:0;z-index:20;background:rgba(16,16,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid #2a2927}
 nav{display:flex;align-items:center;justify-content:space-between;height:62px}
 nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 1.4rem 'Barlow Condensed';font-style:italic}
 nav .brand img{width:38px;height:38px;border-radius:50%;object-fit:cover}
-nav ul{display:flex;gap:26px;list-style:none;padding:0}
+nav ul{display:flex;gap:26px;list-style:none;padding:0;align-items:center}
 nav ul a{text-decoration:none;font-weight:600;color:var(--cinza)}
 nav ul a:hover{color:var(--laranja)}
-@media(max-width:700px){nav ul li:not(:last-child){display:none}}
-/* hero: faixa de pista */
+nav ul a.btn{color:#111}
+@media(max-width:700px){nav ul li:nth-child(2){display:none}}
 .hero{position:relative;padding:70px 0 0;overflow:hidden;background:
  linear-gradient(115deg,transparent 62%,rgba(255,122,0,.9) 62.2%,rgba(255,122,0,.9) 63.4%,transparent 63.6%),
  linear-gradient(115deg,transparent 66%,rgba(255,176,0,.55) 66.2%,rgba(255,176,0,.55) 66.8%,transparent 67%),var(--asfalto)}
@@ -53,34 +54,55 @@ nav ul a:hover{color:var(--laranja)}
 @media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
 /* eventos */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px}
-.card{background:var(--grafite);border:1px solid #2c2a28;display:flex;flex-direction:column}
-.flyer{aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#1f1e1c 0 14px,#242220 14px 28px);display:grid;place-items:center;text-align:center;color:var(--cinza);padding:20px;border-bottom:3px solid var(--laranja)}
-.flyer img{width:100%;height:100%;object-fit:cover}
-.flyer b{display:block;font:900 1.5rem 'Barlow Condensed';font-style:italic;color:var(--giz)}
-.card .body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{font-size:1.7rem}
-.card .meta{color:var(--cinza);font-size:.95rem}
-.tag{align-self:flex-start;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:99px;background:#2a2927;color:var(--brasa)}
-.tag.on{background:var(--laranja);color:#111}
-.tag.off{color:var(--cinza)}
-.card .btn{margin-top:auto;text-align:center;transform:none}
-.card .btn[aria-disabled=true]{background:#2a2927;color:var(--cinza);pointer-events:none}
-/* inscrição */
-#inscricao{background:var(--grafite);border-block:1px solid #2c2a28}
-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:860px}
+.ev{background:var(--grafite);border:1px solid var(--linha);display:flex;flex-direction:column;text-decoration:none;transition:border-color .25s}
+.ev:hover{border-color:var(--laranja)}
+.fw{overflow:hidden}
+.flyer{aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background-size:cover;background-position:center;border-bottom:3px solid var(--laranja);transition:transform .35s ease}
+.ev:hover .flyer{transform:scale(1.05)}
+.flyer .d{font:900 3rem/1 'Barlow Condensed';font-style:italic;text-transform:uppercase}
+.flyer .n{font-weight:600}
+.ev .meta{padding:14px 16px;font-size:.95rem;color:var(--cinza)}
+.ev .meta strong{display:block;color:var(--giz);font:900 1.6rem/1 'Barlow Condensed';font-style:italic;margin-bottom:6px}
+.cd{padding:10px 12px;background:#000;border-bottom:1px solid var(--linha);text-align:center;min-height:86px}
+.cd>small{display:block;color:var(--brasa);font-weight:600;font-size:.8rem}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:8px 0}
+.count div{background:var(--asfalto);border:1px solid var(--linha);padding:8px 2px}
+.count b{display:block;font:900 1.9rem/1 'Barlow Condensed';font-style:italic;color:var(--laranja)}
+.count small{color:var(--cinza);font-size:.7rem}
+.cd .count{margin:6px 0 0;gap:6px}.cd .count div{padding:4px 2px}.cd .count b{font-size:1.5rem}
+/* página do evento */
+.page{padding:44px 0 90px}
+.back{display:inline-block;margin-bottom:18px;font-weight:600;color:var(--cinza)}
+.two{display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:34px;align-items:start}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+.page h1{font-size:clamp(2.6rem,7vw,4.4rem);margin-bottom:16px}
+dl{display:grid;grid-template-columns:120px 1fr;gap:8px 12px;border-top:1px dashed #3a3733;padding-top:14px;margin-bottom:16px}
+dt{color:var(--cinza)}dd{font-weight:600}
+.box{background:var(--grafite);border:1px solid var(--linha);padding:22px;margin-top:26px}
+.box h2{font-size:2.2rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.95rem}
-label.full,.full{grid-column:1/-1}
-input,select{background:#121110;border:1px solid #3a3733;color:var(--giz);padding:12px;border-radius:4px;font:inherit}
+.full{grid-column:1/-1}
+input,select{background:#121110;border:1px solid #3a3733;color:var(--giz);padding:12px;border-radius:4px;font:inherit;width:100%}
 input:focus,select:focus{border-color:var(--laranja)}
-.msg{padding:14px;border-left:4px solid var(--laranja);background:#121110;display:none}
-.msg.show{display:block}
+label.pk{flex-direction:row;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed #3a3733;cursor:pointer;font-weight:400}
+label.pk input{width:auto;margin-right:10px}
+label.ck{flex-direction:row;align-items:center;font-weight:400}
+label.ck input{width:20px;height:20px}
+.total{display:flex;justify-content:space-between;font:900 1.8rem 'Barlow Condensed';font-style:italic}
+.warn{font-size:.85rem;color:var(--cinza)}
+.err{color:#ff8a65;font-weight:600}
+.st{display:inline-block;padding:2px 10px;font-weight:800;font-size:.8rem;border-radius:99px}
+.st.p{background:var(--brasa);color:#111}.st.ok{background:#1f8f4a;color:#fff}
+.pix{font:700 1.1rem monospace;word-break:break-all;background:#121110;border:1px dashed var(--giz);padding:12px;margin:10px 0}
+.rec dl{grid-template-columns:130px 1fr}
 @media(max-width:640px){form{grid-template-columns:1fr}}
-/* galeria */
+@media print{header,footer,.back,.noprint,form{display:none!important}body,.box{background:#fff!important;color:#000!important}dt{color:#333}}
+/* sobre e galeria */
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .gal img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover}
 .gal img:nth-child(odd){margin-top:28px}
 @media(max-width:800px){.gal{grid-template-columns:repeat(2,1fr)}}
-/* sobre */
 .sobre{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
 .nums{display:flex;gap:34px;margin-top:26px;flex-wrap:wrap}
 .nums b{display:block;font:900 3rem 'Barlow Condensed';font-style:italic;color:var(--laranja);line-height:1}
@@ -95,128 +117,201 @@ footer a{color:var(--giz);margin-right:18px}
 </head>
 <body>
 <header><nav class="wrap" aria-label="Principal">
-  <a class="brand" href="#topo"><img src="logo.jpeg" alt="">Equipe Runners</a>
-  <ul><li><a href="#eventos">Eventos</a></li><li><a href="#sobre">A equipe</a></li><li><a href="#galeria">Galeria</a></li><li><a class="btn" href="#inscricao" style="padding:6px 18px;font-size:1rem">Inscreva-se</a></li></ul>
+  <a class="brand" href="#"><img src="logo.jpeg" alt="">Equipe Runners</a>
+  <ul><li><a href="#eventos">Eventos</a></li><li><a href="#comprovante">Comprovante</a></li><li><a class="btn sm" href="#eventos">Inscreva-se</a></li></ul>
 </nav></header>
-
-<main id="topo">
-<section class="hero" style="padding-bottom:0">
-  <div class="wrap">
-    <div>
-      <h1>Corra com<span>a equipe</span></h1>
-      <p>Treinos, provas e pódios. Veja os próximos eventos da Equipe Runners e garanta sua vaga na largada.</p>
-      <div class="cta"><a class="btn" href="#eventos">Ver eventos</a><a class="btn ghost" href="#inscricao">Fazer inscrição</a></div>
-    </div>
-    <figure><img src="foto-2.jpeg" alt="Atletas da Equipe Runners com troféus e medalhas após a prova"></figure>
-  </div>
-</section>
-<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
-
-<section id="eventos"><div class="wrap">
-  <h2>Próximos eventos</h2>
-  <p class="lead">Clique em “Inscrever-se” no evento escolhido e ele já aparece selecionado no formulário.</p>
-  <div class="grid" id="lista"></div>
-</div></section>
-
-<section id="inscricao"><div class="wrap">
-  <h2>Inscrição</h2>
-  <p class="lead">Preencha seus dados. Você recebe a confirmação pelo WhatsApp.</p>
-  <form id="form" novalidate>
-    <label class="full">Evento<select name="evento" id="evento" required></select></label>
-    <label>Nome completo<input name="nome" required autocomplete="name"></label>
-    <label>Data de nascimento<input name="nascimento" type="date" required></label>
-    <label>CPF<input name="cpf" inputmode="numeric" placeholder="000.000.000-00" required></label>
-    <label>WhatsApp<input name="whatsapp" type="tel" placeholder="(00) 90000-0000" required autocomplete="tel"></label>
-    <label>E-mail<input name="email" type="email" autocomplete="email"></label>
-    <label>Sexo<select name="sexo" required><option value="">Selecione</option><option>Feminino</option><option>Masculino</option></select></label>
-    <label>Distância<select name="distancia" id="distancia" required></select></label>
-    <label>Tamanho da camisa<select name="camisa"><option>P</option><option>M</option><option>G</option><option>GG</option></select></label>
-    <label>Equipe (se houver)<input name="equipe" value=""></label>
-    <label class="full" style="flex-direction:row;align-items:center;font-weight:400"><input type="checkbox" name="termo" required style="width:20px;height:20px"> Declaro estar apto(a) para a prática de corrida e aceito o regulamento do evento.</label>
-    <div class="full"><button class="btn" type="submit">Confirmar inscrição</button></div>
-    <p class="msg full" id="msg" role="status"></p>
-  </form>
-</div></section>
-
-<section id="sobre"><div class="wrap sobre">
-  <div>
-    <h2>Quem corre com a gente</h2>
-    <p class="lead" style="margin-bottom:0">A Equipe Runners reúne corredores de todos os ritmos, do primeiro 5 km ao pódio. Treinamos juntos, viajamos para as provas e comemoramos cada chegada.</p>
-    <div class="nums"><div><b id="n-ev">0</b><small>eventos no calendário</small></div><div><b>+50</b><small>atletas (editar)</small></div><div><b>1</b><small>time só</small></div></div>
-  </div>
-  <img src="foto-5.jpeg" alt="Corredores da equipe comemorando no pódio" loading="lazy">
-</div></section>
-
-<section id="galeria" style="padding-top:0"><div class="wrap">
-  <h2>Na pista</h2>
-  <div class="gal">
-    <img src="foto-1.jpeg" alt="Atleta da equipe correndo" loading="lazy">
-    <img src="foto-3.jpeg" alt="Atleta no pódio com troféu" loading="lazy">
-    <img src="foto-2.jpeg" alt="Quatro atletas com troféus e medalhas" loading="lazy">
-    <img src="foto-5.jpeg" alt="Grupo comemorando após a prova" loading="lazy">
-  </div>
-</div></section>
-</main>
-
+<main id="app"></main>
 <footer><div class="wrap">
   <div style="display:flex;gap:16px;align-items:center"><img src="logo.jpeg" alt="Logo Equipe Runners"><span>Equipe Runners<br>Corra, evolua, repita.</span></div>
-  <div><a href="https://instagram.com/" rel="noopener">Instagram</a><a href="https://wa.me/5500000000000" rel="noopener">WhatsApp</a></div>
+  <div><a href="https://instagram.com/" rel="noopener">Instagram</a><a id="wa" href="#" rel="noopener">WhatsApp</a></div>
 </div></footer>
 
 <script>
-/* ====== CONFIGURAÇÃO (edite aqui) ====== */
-// Depois de criar o Google Apps Script, cole a URL do "app da web" aqui:
-const SHEETS_URL = "";
-
-// Para adicionar um evento: copie um bloco, mude os dados e, em "flyer", coloque o caminho da imagem (ex: "flyers/corrida-natal.jpg").
-// status: "aberto" | "breve" | "encerrado"
+/* ====== 1) EDITE AQUI ====== */
+const CONFIG = {
+  nome: "Equipe Runners",
+  whatsapp: "5500000000000",       // DDI+DDD+número, só dígitos
+  pixChave: "SUA-CHAVE-PIX",
+  pixBanco: "Seu banco",
+  pixNome: "Nome do recebedor",
+  urlPlanilha: "",                 // URL do app da Web do Google Apps Script (termina em /exec)
+  modoTeste: false                 // true = libera o formulário fora do prazo (só para testar)
+};
+/* Em cada evento: abre/fecha = prazo das inscrições. Sem abre/fecha aparece "Inscrições em breve".
+   flyer: nome do arquivo na mesma pasta do index.html (ex: "flyer-natal.jpg"). Sem flyer, aparece um bloco colorido.
+   Opcional por evento: pixChave, pixBanco, pixNome, whatsapp. */
 const EVENTOS = [
-  {id:"ev1", nome:"Corrida de Natal", data:"2026-12-20", local:"Orla da cidade", distancias:["5 km","10 km"], valor:"R$ 80", status:"aberto", flyer:""},
-  {id:"ev2", nome:"Última Largada de 2026", data:"2026-12-31", local:"A definir", distancias:["5 km","10 km"], valor:"R$ 90", status:"breve", flyer:""},
-  {id:"ev3", nome:"Meia Maratona Runners", data:"2027-03-14", local:"A definir", distancias:["5 km","10 km","21 km"], valor:"R$ 120", status:"breve", flyer:""}
+  {id:"corrida-de-natal", nome:"Corrida de Natal", data:"2026-12-20", hora:"06:00", concentracao:"05:30", local:"Orla da cidade", abre:"2026-12-01T00:00:00-03:00", fecha:"2026-12-19T23:59:00-03:00", flyer:"", cor:"#7a1d12",
+   sobre:"Corrida de rua com percursos de 5 km e 10 km. O kit inclui camisa, medalha e número de peito.",
+   distancias:["5 km","10 km"], pacotes:[{n:"Kit completo",p:80,d:"Camisa, medalha e número de peito"}]},
+  {id:"ultima-largada", nome:"Última Largada de 2026", data:"2026-12-31", local:"A definir", flyer:"", cor:"#2a2410",
+   sobre:"A última prova do ano. Local e detalhes serão divulgados em breve.",
+   distancias:["5 km","10 km"], pacotes:[{n:"Kit completo",p:90,d:"Camisa, medalha e número de peito"}]},
+  {id:"meia-maratona", nome:"Meia Maratona Runners", data:"2027-03-14", local:"A definir", flyer:"", cor:"#14283a",
+   sobre:"Nossa meia maratona, com opções de 5 km, 10 km e 21 km. Detalhes em breve.",
+   distancias:["5 km","10 km","21 km"], pacotes:[{n:"Kit completo",p:120,d:"Camisa, medalha e número de peito"}]}
 ];
-/* ======================================= */
+/* =========================== */
 
-const fmt = d => new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
-const rot = {aberto:"Inscrições abertas", breve:"Em breve", encerrado:"Encerrado"};
-const $ = s => document.querySelector(s);
+const $=s=>document.querySelector(s), app=$("#app");
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const dt=d=>new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const sh=d=>new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"short"}).replace(".","");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("#wa").href="https://wa.me/"+CONFIG.whatsapp;
 
-$("#lista").innerHTML = EVENTOS.map(e => `
-  <article class="card">
-    <div class="flyer">${e.flyer ? `<img src="${e.flyer}" alt="Flyer: ${e.nome}" loading="lazy">` : `<div><b>Flyer do evento</b>proporção 4:5<br>(1080 × 1350)</div>`}</div>
-    <div class="body">
-      <span class="tag ${e.status==='aberto'?'on':e.status==='encerrado'?'off':''}">${rot[e.status]}</span>
-      <h3>${e.nome}</h3>
-      <p class="meta">${fmt(e.data)}<br>${e.local}<br>${e.distancias.join(" · ")} — ${e.valor}</p>
-      <a class="btn" href="#inscricao" data-ev="${e.id}" ${e.status==='aberto'?'':'aria-disabled="true"'}>${e.status==='aberto'?'Inscrever-se':e.status==='breve'?'Em breve':'Encerrado'}</a>
-    </div>
-  </article>`).join("");
-
-const abertos = EVENTOS.filter(e=>e.status==="aberto");
-$("#evento").innerHTML = (abertos.length?abertos:EVENTOS).map(e=>`<option value="${e.id}">${e.nome} — ${fmt(e.data)}</option>`).join("");
-$("#ticker").textContent = Array(8).fill(EVENTOS.map(e=>e.nome).join("  //  ")+"  //  ").join("");
-$("#n-ev").textContent = EVENTOS.length;
-
-function pintaDistancias(){
-  const e = EVENTOS.find(x=>x.id===$("#evento").value) || EVENTOS[0];
-  $("#distancia").innerHTML = e.distancias.map(d=>`<option>${d}</option>`).join("");
+function flyer(e){
+  const bg=e.flyer?`background-image:url('${e.flyer}')`:`background:${e.cor}`;
+  return `<div class="fw"><div class="flyer" style="${bg}">${e.flyer?"":`<span class="d">${sh(e.data)}</span><span class="n">${esc(e.nome)}</span>`}</div></div>`;
 }
-$("#evento").addEventListener("change", pintaDistancias); pintaDistancias();
+function falta(n,t){let s=Math.max(0,Math.floor((t-n)/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;return [d,h,Math.floor(s/60),s%60]}
+function contagem(v,nm){return `<div class="count" role="timer">${v.map((x,i)=>`<div><b>${String(x).padStart(2,"0")}</b><small>${nm[i]}</small></div>`).join("")}</div>`}
+function estado(e){
+  if(!e.abre||!e.fecha)return "breve";
+  const n=new Date();return n<new Date(e.abre)?"antes":n<new Date(e.fecha)?"aberta":"fim";
+}
+function cd(e){
+  const st=estado(e);
+  if(st==="breve")return "<small>Inscrições em breve</small>";
+  if(st==="fim")return "<small>Inscrições encerradas</small>";
+  const alvo=new Date(st==="antes"?e.abre:e.fecha);
+  return `<small>${st==="antes"?"Inscrições abrem em":"Inscrições encerram em"}</small>${contagem(falta(new Date(),alvo),["dias","horas","min","seg"])}`;
+}
 
-document.querySelectorAll("[data-ev]").forEach(a => a.addEventListener("click", () => { $("#evento").value = a.dataset.ev; pintaDistancias(); }));
+function home(){
+  const nomes=EVENTOS.map(e=>e.nome).join("  //  ")+"  //  ";
+  app.innerHTML=`
+  <section class="hero" style="padding-bottom:0"><div class="wrap">
+    <div><h1>Corra com<span>a equipe</span></h1>
+    <p>Treinos, provas e pódios. Escolha seu próximo evento e garanta sua vaga na largada.</p>
+    <div class="cta"><a class="btn" href="#eventos">Ver eventos</a><a class="btn ghost" href="#comprovante">Ver meu comprovante</a></div></div>
+    <figure><img src="foto-2.jpeg" alt="Atletas da Equipe Runners com troféus e medalhas após a prova"></figure>
+  </div></section>
+  <div class="ticker" aria-hidden="true"><div>${nomes.repeat(8)}</div></div>
+  <section id="eventos"><div class="wrap"><h2>Próximos eventos</h2>
+    <p class="lead">Toque no evento para ver os detalhes, os valores e fazer sua inscrição.</p>
+    <div class="grid">${EVENTOS.map(e=>`<a class="ev" href="#evento/${e.id}"><div class="cd" data-id="${e.id}">${cd(e)}</div>${flyer(e)}<div class="meta"><strong>${esc(e.nome)}</strong>${dt(e.data)}<br>${esc(e.local)}</div></a>`).join("")}</div>
+  </div></section>
+  <section id="sobre" style="padding-top:0"><div class="wrap sobre">
+    <div><h2>Quem corre com a gente</h2>
+    <p class="lead" style="margin-bottom:0">A Equipe Runners reúne corredores de todos os ritmos, do primeiro 5 km ao pódio. Treinamos juntos, viajamos para as provas e comemoramos cada chegada.</p>
+    <div class="nums"><div><b>${EVENTOS.length}</b><small>eventos no calendário</small></div><div><b>+50</b><small>atletas (editar)</small></div><div><b>1</b><small>time só</small></div></div></div>
+    <img src="foto-5.jpeg" alt="Corredores da equipe comemorando no pódio" loading="lazy">
+  </div></section>
+  <section id="galeria" style="padding-top:0"><div class="wrap"><h2>Na pista</h2><div class="gal">
+    <img src="foto-1.jpeg" alt="Atleta da equipe correndo" loading="lazy"><img src="foto-3.jpeg" alt="Atleta no pódio com troféu" loading="lazy">
+    <img src="foto-2.jpeg" alt="Quatro atletas com troféus e medalhas" loading="lazy"><img src="foto-5.jpeg" alt="Grupo comemorando após a prova" loading="lazy">
+  </div></div></section>`;
+}
 
-$("#form").addEventListener("submit", async ev => {
-  ev.preventDefault();
-  const f = ev.target, msg = $("#msg");
-  if(!f.checkValidity()){ f.reportValidity(); return; }
-  const dados = Object.fromEntries(new FormData(f)); dados.criadoEm = new Date().toISOString();
-  msg.classList.add("show");
-  if(!SHEETS_URL){ msg.textContent = "Modo teste: o formulário funciona, mas ainda não está ligado ao Google Sheets. Os dados seriam: " + dados.nome + " — " + dados.distancia + "."; return; }
-  try{
-    await fetch(SHEETS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(dados)});
-    msg.textContent = "Inscrição enviada! Entraremos em contato pelo WhatsApp."; f.reset(); pintaDistancias();
-  }catch(e){ msg.textContent = "Não foi possível enviar. Verifique sua conexão e tente de novo."; }
-});
+function evento(id){
+  const e=EVENTOS.find(x=>x.id===id); if(!e)return home();
+  const st0=estado(e), livre=CONFIG.modoTeste||st0==="aberta";
+  app.innerHTML=`<div class="page wrap"><a class="back" href="#eventos">‹ Todos os eventos</a>
+  <div class="two"><div>${flyer(e)}</div><div><h1>${esc(e.nome)}</h1>
+    <dl><dt>Data</dt><dd>${dt(e.data)}</dd>${e.concentracao?`<dt>Concentração</dt><dd>${esc(e.concentracao)}</dd>`:""}${e.hora?`<dt>Largada</dt><dd>${esc(e.hora)}</dd>`:""}<dt>Local</dt><dd>${esc(e.local)}</dd><dt>Distâncias</dt><dd>${e.distancias.join(" · ")}</dd></dl>
+    <p>${esc(e.sobre)}</p></div></div>
+  <div class="box" id="janela"></div>
+  ${livre?`<form class="box" id="f" novalidate><h2 class="full">Inscrição</h2>
+    <label class="full">Nome completo<input id="nome" autocomplete="name" required></label>
+    <label>Data de nascimento<input id="nasc" type="date" required></label>
+    <label>CPF<input id="cpf" inputmode="numeric" placeholder="000.000.000-00" required></label>
+    <label>WhatsApp com DDD<input id="cel" type="tel" inputmode="tel" placeholder="91999998888" autocomplete="tel" required></label>
+    <label>E-mail<input id="email" type="email" autocomplete="email" required></label>
+    <label>Sexo<select id="gen"><option>Feminino</option><option>Masculino</option></select></label>
+    <label>Distância<select id="dist">${e.distancias.map(d=>`<option>${esc(d)}</option>`).join("")}</select></label>
+    <label>Tamanho da camisa<select id="cam">${["PP","P","M","G","GG"].map(t=>`<option>${t}</option>`).join("")}</select></label>
+    <label>Equipe (se houver)<input id="equipe"></label>
+    <div class="full"><p class="warn">Pacote</p>${e.pacotes.map((p,i)=>`<label class="pk"><span><input type="radio" name="pk" value="${i}" ${i?"":"checked"}>${esc(p.n)}<br><small class="warn">${esc(p.d)}</small></span><b>${brl(p.p)}</b></label>`).join("")}</div>
+    <div class="full total"><span>Total</span><span id="tot"></span></div>
+    <label class="full ck"><input type="checkbox" id="termo"> Declaro estar apto(a) para a prática de corrida e aceito o regulamento do evento.</label>
+    <p class="full err" id="err" role="alert"></p>
+    <div class="full"><button class="btn" type="submit">Finalizar inscrição</button></div></form>`:""}</div>`;
+  const upd=()=>{const r=document.querySelector("input[name=pk]:checked");if(r)$("#tot").textContent=brl(e.pacotes[+r.value].p)};
+  app.querySelectorAll("input[name=pk]").forEach(r=>r.onchange=upd);if($("#tot"))upd();
+  const tick=()=>{
+    const st=estado(e);if(st!==st0){evento(e.id);return}
+    const j=$("#janela");if(!j)return;
+    if(st==="aberta"){j.innerHTML=`<h2>Inscrições abertas</h2>${contagem(falta(new Date(),new Date(e.fecha)),["dias","horas","minutos","segundos"])}<p class="warn">Encerram em ${new Date(e.fecha).toLocaleString("pt-BR",{dateStyle:"long",timeStyle:"short"})}.</p>`}
+    else if(st==="antes"){j.innerHTML=`<h2>As inscrições abrem em</h2>${contagem(falta(new Date(),new Date(e.abre)),["dias","horas","minutos","segundos"])}<p class="warn">Abertura: ${new Date(e.abre).toLocaleString("pt-BR",{dateStyle:"long",timeStyle:"short"})}.</p>`}
+    else if(st==="fim"){j.innerHTML="<h2>Inscrições encerradas</h2><p>O prazo de inscrição desta corrida terminou.</p>"}
+    else{j.innerHTML="<h2>Inscrições em breve</h2><p>As datas de abertura serão divulgadas em breve.</p>"}
+  };
+  tick();window._t=setInterval(tick,1000);
+  const f=$("#f");if(!f)return;
+  f.onsubmit=async ev=>{ev.preventDefault();
+    const v=i=>$("#"+i).value.trim(),err=$("#err"),cpf=v("cpf").replace(/\D/g,""),cel=v("cel").replace(/\D/g,"");
+    if(!CONFIG.modoTeste&&estado(e)!=="aberta"){err.textContent="As inscrições não estão abertas no momento.";return}
+    if(!v("nome")||!v("nasc")||!/.+@.+\..+/.test(v("email"))||cpf.length!==11||cel.length<10){err.textContent="Preencha todos os campos. CPF com 11 dígitos e WhatsApp com DDD.";return}
+    if(!$("#termo").checked){err.textContent="Aceite o termo para continuar.";return}
+    if(!/^https:\/\/script\.google\.com\//.test(CONFIG.urlPlanilha)){err.textContent="Inscrições ainda não configuradas. Avise o organizador.";return}
+    const p=e.pacotes[+document.querySelector("input[name=pk]:checked").value];
+    const r={evento:e.nome,nome:v("nome"),nascimento:v("nasc"),email:v("email"),cpf,cel,genero:v("gen"),categoria:v("dist")+" "+v("gen"),camisa:v("cam"),equipe:v("equipe"),pacote:p.n,valor:p.p,em:new Date().toLocaleString("pt-BR")};
+    const btn=ev.target.querySelector("button[type=submit]"),volta=m=>{err.textContent=m;btn.disabled=false;btn.textContent="Finalizar inscrição"};
+    btn.disabled=true;btn.textContent="Enviando...";err.textContent="";
+    try{const j=await (await fetch(CONFIG.urlPlanilha,{method:"POST",body:JSON.stringify(r)})).json();
+      if(!j.ok){volta(j.erro||"Não foi possível registrar a inscrição.");return}r.numero=j.numero||"";
+    }catch(x){volta("Não foi possível enviar a inscrição. Verifique a internet e tente novamente.");return}
+    pagar(e,r);scrollTo(0,0);
+  };
+}
+
+function ligaCopiar(){document.querySelectorAll(".cp").forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.k).then(()=>b.textContent="Chave copiada")})}
+
+function recibo(i,cpf){
+  const ev=EVENTOS.find(x=>x.nome===i.evento)||{},pago=!!i.pago,valor=Number(i.valor)||0;
+  const C={pixChave:ev.pixChave||CONFIG.pixChave,pixBanco:ev.pixBanco||CONFIG.pixBanco,pixNome:ev.pixNome||CONFIG.pixNome,whatsapp:ev.whatsapp||CONFIG.whatsapp};
+  const msg=encodeURIComponent(`Olá! Segue o comprovante do PIX da inscrição de ${i.nome} na ${i.evento} (${i.categoria}, camisa ${i.camisa}, ${i.pacote} - ${brl(valor)}).`);
+  return `<div class="box rec"><h2>Comprovante de inscrição</h2>
+  <p><b>Nº ${esc(i.numero||"—")}</b> · <span class="st ${pago?"ok":"p"}">${pago?"Pagamento confirmado":"Pagamento pendente"}</span></p><br>
+  <dl><dt>Evento</dt><dd>${esc(i.evento)}</dd>${ev.data?`<dt>Data</dt><dd>${dt(ev.data)}</dd>${ev.hora?`<dt>Largada</dt><dd>${esc(ev.hora)}</dd>`:""}<dt>Local</dt><dd>${esc(ev.local)}</dd>`:""}
+  <dt>Participante</dt><dd>${esc(i.nome)}</dd><dt>CPF</dt><dd>***.${cpf.slice(3,6)}.${cpf.slice(6,9)}-**</dd>
+  <dt>Categoria</dt><dd>${esc(i.categoria)}</dd><dt>Camisa</dt><dd>${esc(i.camisa)}</dd><dt>Pacote</dt><dd>${esc(i.pacote)}</dd>
+  <dt>${pago?"Valor pago":"Valor a pagar"}</dt><dd>${brl(valor)}</dd><dt>Inscrição em</dt><dd>${esc(i.em)}</dd></dl>
+  ${pago?`<p class="warn">${esc(CONFIG.nome)} · Guarde este comprovante.</p><br><button class="btn noprint" onclick="print()">Baixar / imprimir (PDF)</button>`
+  :`<div class="noprint"><p>Sua inscrição está <b>registrada</b>, mas a vaga só é confirmada depois do pagamento. Pague com PIX e envie o comprovante para a organização.</p>
+    <p class="warn" style="margin-top:14px">Chave PIX</p><div class="pix">${esc(C.pixChave)}</div><p>Recebedor: <b>${esc(C.pixNome)}</b><br>Banco: <b>${esc(C.pixBanco)}</b></p><br>
+    <button class="btn ghost cp" data-k="${esc(C.pixChave)}">Copiar chave PIX</button> <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${C.whatsapp}?text=${msg}">Enviar comprovante no WhatsApp</a></div>`}</div>`;
+}
+
+function pagar(e,r){
+  app.innerHTML=`<div class="page wrap"><h1 style="font-size:clamp(2.6rem,7vw,4.4rem);margin-bottom:12px">Inscrição recebida</h1>
+  <p class="lead">${esc(r.nome)}, sua inscrição em ${esc(e.nome)} foi registrada. Falta só o pagamento para confirmar a vaga.</p>
+  ${recibo(r,r.cpf)}
+  <p class="warn" style="margin-top:18px">Para rever este comprovante depois, use <a href="#comprovante">Comprovante</a> com o seu CPF.</p>
+  <p style="margin-top:14px"><a class="back" href="#eventos">‹ Voltar aos eventos</a></p></div>`;
+  ligaCopiar();
+}
+
+function comprovante(){
+  app.innerHTML=`<div class="page wrap"><a class="back" href="#eventos">‹ Todos os eventos</a><h1 style="font-size:clamp(2.6rem,7vw,4.4rem);margin-bottom:12px">Comprovante de inscrição</h1>
+  <p class="lead">Escolha o evento e informe o CPF usado na inscrição. Você vê se o pagamento está pendente ou confirmado.</p>
+  <form class="box noprint" id="cf" novalidate style="max-width:560px;grid-template-columns:1fr"><label>Evento<select id="cev">${EVENTOS.map(x=>`<option>${esc(x.nome)}</option>`).join("")}</select></label>
+  <label>CPF<input id="ccpf" inputmode="numeric" autocomplete="off" required></label>
+  <p class="err" id="cerr" role="alert"></p><div><button class="btn" type="submit">Consultar</button></div></form><div id="cres"></div></div>`;
+  $("#cf").onsubmit=async ev=>{ev.preventDefault();
+    const cpf=$("#ccpf").value.replace(/\D/g,""),err=$("#cerr"),res=$("#cres");res.innerHTML="";
+    if(cpf.length!==11){err.textContent="Informe o CPF com 11 dígitos.";return}
+    if(!/^https:\/\/script\.google\.com\//.test(CONFIG.urlPlanilha)){err.textContent="Consulta ainda não configurada. Avise o organizador.";return}
+    const btn=ev.target.querySelector("button");btn.disabled=true;btn.textContent="Consultando...";err.textContent="";
+    let j;try{j=await (await fetch(CONFIG.urlPlanilha+"?acao=comprovante&evento="+encodeURIComponent($("#cev").value)+"&cpf="+cpf+"&t="+Date.now())).json()}
+    catch(x){err.textContent="Não foi possível consultar. Verifique a internet e tente novamente.";btn.disabled=false;btn.textContent="Consultar";return}
+    btn.disabled=false;btn.textContent="Consultar";
+    if(!j.ok){err.textContent=j.erro||"Não foi possível consultar.";return}
+    if(!j.itens||!j.itens.length){err.textContent="Nenhuma inscrição encontrada com esse CPF neste evento.";return}
+    res.innerHTML=j.itens.map(i=>recibo(i,cpf)).join("");ligaCopiar();
+  };
+}
+
+function route(){
+  clearInterval(window._t);
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h.startsWith("evento/")){evento(h.slice(7));scrollTo(0,0)}
+  else if(h==="comprovante"){comprovante();scrollTo(0,0)}
+  else{home();const el=h&&document.getElementById(h);if(el)el.scrollIntoView();else scrollTo(0,0);
+    window._t=setInterval(()=>document.querySelectorAll(".cd[data-id]").forEach(el=>{const e=EVENTOS.find(x=>x.id===el.dataset.id);if(e)el.innerHTML=cd(e)}),1000)}
+}
+addEventListener("hashchange",route);route();
 </script>
 </body>
 </html>
