@@ -256,6 +256,31 @@ function evento(id){
   };
 }
 
+async function imagem(b){
+  const ev=EVENTOS.find(x=>x.nome===b.dataset.ev)||{},W=1080,H=1350,topH=800,F="'Barlow Condensed',Impact,sans-serif",B="Barlow,system-ui,sans-serif";
+  const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const txt=b.textContent;b.disabled=true;b.textContent="Gerando imagem...";
+  try{await document.fonts.load("italic 900 60px 'Barlow Condensed'");await document.fonts.load("600 30px Barlow")}catch(_){}
+  const fit=(t,max,size,min,fam,w)=>{while(size>min){x.font=`${w} ${size}px ${fam}`;if(x.measureText(t).width<=max)break;size-=2}x.font=`${w} ${size}px ${fam}`};
+  x.fillStyle="#101010";x.fillRect(0,0,W,H);
+  let img=null;
+  if(ev.flyer)img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=ev.flyer});
+  if(img){const k=Math.max(W/img.width,topH/img.height),w=img.width*k,h=img.height*k;x.save();x.beginPath();x.rect(0,0,W,topH);x.clip();x.drawImage(img,(W-w)/2,(topH-h)/2,w,h);x.restore()}
+  else{x.fillStyle=ev.cor||"#2a2410";x.fillRect(0,0,W,topH);x.fillStyle="#f4f2ee";x.textAlign="center";fit((b.dataset.ev||"").toUpperCase(),940,130,50,F,"italic 900");x.fillText((b.dataset.ev||"").toUpperCase(),W/2,topH/2+40)}
+  x.fillStyle="#ff7a00";x.fillRect(0,topH,W,12);
+  x.textAlign="center";
+  x.fillStyle="#ff7a00";x.font=`italic 900 74px ${F}`;x.fillText("INSCRIÇÃO CONFIRMADA",W/2,900);
+  x.fillStyle="#f4f2ee";fit((b.dataset.nome||"").toUpperCase(),960,104,48,F,"italic 900");x.fillText((b.dataset.nome||"").toUpperCase(),W/2,1010);
+  x.fillStyle="#ffb000";fit(b.dataset.ev||"",960,42,26,B,"600");x.fillText(b.dataset.ev||"",W/2,1076);
+  x.fillStyle="#d4d0c8";x.font=`400 34px ${B}`;
+  if(ev.data)x.fillText(dt(ev.data)+(ev.hora?" · largada "+ev.hora:""),W/2,1128);
+  x.fillText((b.dataset.cat||"")+" · camisa "+(b.dataset.cam||"")+(b.dataset.n?" · Nº "+b.dataset.n:""),W/2,1178);
+  x.fillStyle="#a9a49c";x.font=`italic 900 46px ${F}`;x.fillText("EQUIPE RUNNERS",W/2,1290);
+  x.fillStyle="#ff7a00";x.fillRect(0,H-12,W,12);
+  try{c.toBlob(bl=>{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="inscricao-"+(b.dataset.n||"confirmada")+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);b.disabled=false;b.textContent=txt},"image/png")}
+  catch(e){b.disabled=false;b.textContent="Não foi possível gerar a imagem"}
+}
+
 function ligaCopiar(){document.querySelectorAll(".cp").forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.k).then(()=>b.textContent="Chave copiada")})}
 
 function recibo(i,cpf){
@@ -268,7 +293,7 @@ function recibo(i,cpf){
   <dt>Participante</dt><dd>${esc(i.nome)}</dd><dt>CPF</dt><dd>***.${cpf.slice(3,6)}.${cpf.slice(6,9)}-**</dd>
   <dt>Categoria</dt><dd>${esc(i.categoria)}</dd><dt>Camisa</dt><dd>${esc(i.camisa)}</dd><dt>Pacote</dt><dd>${esc(i.pacote)}</dd>
   <dt>${pago?"Valor pago":"Valor a pagar"}</dt><dd>${brl(valor)}</dd><dt>Inscrição em</dt><dd>${esc(i.em)}</dd></dl>
-  ${pago?`<p class="warn">${esc(CONFIG.nome)} · Guarde este comprovante.</p><br><button class="btn noprint" onclick="print()">Baixar / imprimir (PDF)</button>`
+  ${pago?`<p class="warn">${esc(CONFIG.nome)} · Guarde este comprovante.</p><br><button class="btn noprint" type="button" data-ev="${esc(i.evento)}" data-nome="${esc(i.nome)}" data-cat="${esc(i.categoria)}" data-cam="${esc(i.camisa)}" data-n="${esc(i.numero||"")}" onclick="imagem(this)">Baixar imagem de confirmação</button> <button class="btn ghost noprint" type="button" onclick="print()">Imprimir (PDF)</button>`
   :`<div class="noprint"><p>Sua inscrição está <b>registrada</b>, mas a vaga só é confirmada depois do pagamento. Pague com PIX e envie o comprovante para a organização.</p>
     <p class="warn" style="margin-top:14px">Chave PIX</p><div class="pix">${esc(C.pixChave)}</div><p>Recebedor: <b>${esc(C.pixNome)}</b><br>Banco: <b>${esc(C.pixBanco)}</b></p><br>
     <button class="btn ghost cp" data-k="${esc(C.pixChave)}">Copiar chave PIX</button> <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${C.whatsapp}?text=${msg}">Enviar comprovante no WhatsApp</a></div>`}</div>`;
